@@ -1,117 +1,117 @@
 {
-  "source_sha": "2098fc39850b4d8c0ad8ef5ba1bb153a7953581d",
+  "source_sha": "f0e3cc083f71d21eceb3f309d6b613689bdf42fd",
   "source_branch": "dev/gnome-native-20260914",
-  "github_run_id": "45315513289",
-  "captured_utc": "2026-11-24T02:59:21.2884477Z",
+  "github_run_id": "46220405705",
+  "captured_utc": "2026-11-29T03:34:22.2876260Z",
   "runner_image": "win25-vs2026",
-  "executable_sha256": "81e87e74d044749ec9adc5a0d9a03316bd07bdf8c297b7b2e34d2ce9b303ea40",
-  "executable_bytes": 9715200,
-  "gallery_metadata_sha256": "2230cb35e0fc02467b7b8fc83d76fc3b2c9f0463f7e5b3d794f6842668847de4",
+  "executable_sha256": "4248c10cda95142affa67af0726049771dbe54228202d6e652d5a07dc3745053",
+  "executable_bytes": 9988096,
+  "gallery_metadata_sha256": "71a0835f6fc0700aaacee97eb56e8f7fee1ac4bbcc3e285933130fd12972114e",
   "screenshots": {
     "desktop": {
       "filename": "desktop.png",
       "width": 1024,
       "height": 768,
-      "sha256": "f27ff1cfe4b29ed1350b502b6081a2ae69be3a748e79a6693490ae83b94e72a5",
-      "bytes": 160063
+      "sha256": "1ae01a2e38f2dd2539e6d5b47b870848038641374a3242f2cbd8b1ea41379b53",
+      "bytes": 159549
     },
     "panel": {
       "filename": "panel.png",
       "width": 1024,
       "height": 32,
-      "sha256": "ac1bd237f0d7f383e602ba9572e82a140bcc7a5d1794a514ae1bf5ddc5f337cc",
-      "bytes": 1293
+      "sha256": "b91a19d90f69dc9b13bacb7a38ef8cf4d786d45953beda4bee5febafb2e104bf",
+      "bytes": 1279
     },
     "activities": {
       "filename": "activities.png",
       "width": 1024,
       "height": 736,
-      "sha256": "57e96294fac7db821152d2da65ec49ab67b688fa2dc4981c64ea1971ff19baae",
-      "bytes": 302427
+      "sha256": "2731a7fd17f8f91fcf86dbbf5ef82e45f15213dd13cacb0c5d393e774e0154c1",
+      "bytes": 304104
     },
     "apps": {
       "filename": "apps.png",
       "width": 1024,
       "height": 736,
-      "sha256": "aa73633ee8020d5689f2cc4200e025fba504e7fe745b4c7c8db289ae5653691b",
-      "bytes": 353830
+      "sha256": "19b0da15ab1b19ecb484a85d33bbad8638b6bcd7c6b5ada79df92047d330d342",
+      "bytes": 353636
     },
     "search_terminal": {
       "filename": "search_terminal.png",
       "width": 1024,
       "height": 736,
-      "sha256": "6a3b599deb8f510def83f79cd72c100616cc646f605f54885f87acf745095825",
-      "bytes": 271900
+      "sha256": "39b598599b6992b23061e0f2f370ab0e5c986170c79bb579e7358b7fd82b462d",
+      "bytes": 273519
     },
     "quick_settings_dark": {
       "filename": "quick_settings_dark.png",
       "width": 408,
       "height": 510,
-      "sha256": "1e1b7ef5cdd7b11569787af6457d0bdb9475e712706144a99d20876c28f8be48",
-      "bytes": 26891
+      "sha256": "d49e0a631d561abb90f9657b1210d9cf9737e58cfee19141b42043cbc087f801",
+      "bytes": 28342
     },
     "quick_settings_light": {
       "filename": "quick_settings_light.png",
       "width": 408,
       "height": 510,
-      "sha256": "c5952fc512b98672b022e6280e004e3d890ee4619cfa383cbfd150ced4cafa35",
-      "bytes": 25333
+      "sha256": "d77ce4c146116c0b93581135ab0892ae617a4c9f3c245734707173dc35e7ef58",
+      "bytes": 26362
     },
     "appearance": {
       "filename": "appearance.png",
       "width": 408,
       "height": 510,
-      "sha256": "923dbcba5eddeb9f3337f6cfa01c9f83d4e4be1952782ac66797e6d64da32d7d",
-      "bytes": 20498
+      "sha256": "236d35db93dbd269fe2856e5e7faf54d5f98a5b7583bc1dc64408587383628c8",
+      "bytes": 21980
     },
     "power_mode": {
       "filename": "power_mode.png",
       "width": 408,
       "height": 510,
-      "sha256": "f10fa9e8c7d6dff647de3971090d98dae34838ecfe78a0c4590cba896d7e5958",
-      "bytes": 28984
+      "sha256": "801e6c47259582f1269134ee1285dfd91e278856eadc8fa5cf59c35a6cefb6be",
+      "bytes": 30396
     },
     "wifi": {
       "filename": "wifi.png",
       "width": 408,
       "height": 510,
-      "sha256": "b0e6f93b97d9c400b8c26093526652c76b01b230ea89ee1b0b48ffbfc2a9e638",
-      "bytes": 26884
+      "sha256": "3c2cf47d02a7e480ad25f2a7dfede7c6ba3ca4f6e8fd44c2714710696d2cea69",
+      "bytes": 28325
     },
     "bluetooth": {
       "filename": "bluetooth.png",
       "width": 408,
       "height": 510,
-      "sha256": "e52fbad10c7646f457a8519b97360876a9e8d2f283bc880be7cd968e2623e233",
-      "bytes": 26924
+      "sha256": "785b1e4b609af3db63d26deb2d8f7b8478fd1406e581047866830e422167dc10",
+      "bytes": 28338
     },
     "radio_pause": {
       "filename": "radio_pause.png",
       "width": 408,
       "height": 510,
-      "sha256": "a146c7f76e8ccc06c2ed6bc85cdbaf75e026f5a47d50d5fed71f78b8f5802f33",
-      "bytes": 32469
+      "sha256": "9655cf93a4638d3b553ebc870911b95b02f3cf04328eec70481ee9d80eb91dd3",
+      "bytes": 33817
     },
     "date_menu": {
       "filename": "date_menu.png",
       "width": 760,
       "height": 540,
-      "sha256": "e9904400364dd204a7fe81b2d76fddbdc2b9f27ddaa5b0dac822833dd0a176ae",
-      "bytes": 29024
+      "sha256": "59412a0a6acd8cfa91ed45dc74752605f27c2d199b3ef80ec87a3e5c100c36db",
+      "bytes": 30777
     },
     "native_frame": {
       "filename": "native_frame.png",
       "width": 820,
       "height": 520,
-      "sha256": "ba70e07322be5b2db94b7d6bc7a86d48f70b0afb32757900f64827896585b2ae",
-      "bytes": 8345
+      "sha256": "c9e17e514ba7a66601d9d5caa430dd5a2b0ef51a861c3be2c0366f9adab9a4fe",
+      "bytes": 8158
     },
     "native_frame_light": {
       "filename": "native_frame_light.png",
       "width": 820,
       "height": 520,
-      "sha256": "88a71679e2e45ec4f04bfe7ddf5205ee1600c005dd18bf733805c2748bd96f53",
-      "bytes": 8155
+      "sha256": "3cd7cd9f37fa3fd8e1c1aeaf00809945f08e11a0b35eee0a785bb606dc89d9f8",
+      "bytes": 8445
     }
   },
   "validation": "automated-windows-ci-only; manual-W11-01-through-W11-14-not-run"
