@@ -153,8 +153,11 @@ pub fn toggle_surface(app: &tauri::AppHandle, label: &str) -> Result<(), String>
 }
 
 pub fn toggle_activities(app: &tauri::AppHandle) -> Result<(), String> {
+    let started = std::time::Instant::now();
+    let trace = std::env::var_os("FEDORAWIN_ACTIVITIES_TIMING").is_some();
     let state = app.state::<std::sync::Arc<ShellState>>();
     let window = crate::ensure_activities_window(app)?;
+    let surface_elapsed = started.elapsed();
     let currently_visible = window.is_visible().map_err(|e| e.to_string())?;
 
     if currently_visible {
@@ -174,5 +177,15 @@ pub fn toggle_activities(app: &tauri::AppHandle) -> Result<(), String> {
     }
 
     state.set_activities_open(true);
+    if trace {
+        let visible = window.is_visible();
+        let elapsed = started.elapsed();
+        eprintln!(
+            "activities_timing surface_ready_us={} toggle_complete_us={} visible={:?}",
+            surface_elapsed.as_micros(),
+            elapsed.as_micros(),
+            visible
+        );
+    }
     Ok(())
 }
