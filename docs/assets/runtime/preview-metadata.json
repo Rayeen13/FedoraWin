@@ -1,14 +1,14 @@
 {
   "source_branch": "dev/gnome-native-20260914",
-  "source_sha": "f0e3cc083f71d21eceb3f309d6b613689bdf42fd",
-  "captured_utc": "2026-11-29T03:34:22.2876260Z",
+  "source_sha": "86fd54b45de4ff5c5619970e8d0da7e8f6fc4966",
+  "captured_utc": "2026-12-04T02:48:20.5657669Z",
   "runtime": "Native Rust/Win32 panel + lazy Tauri/WebView2",
   "launch_executable": "fedorawin.exe",
   "runner_os": "Windows",
-  "runner_name": "GitHub Actions 1000002520",
+  "runner_name": "GitHub Actions 1000002530",
   "runner_image": "win25-vs2026",
-  "github_run_id": "46220405705",
-  "github_run_number": "1047",
+  "github_run_id": "47253757127",
+  "github_run_number": "1050",
   "screen": {
     "width": 1024,
     "height": 768
@@ -38,20 +38,20 @@
     "native_frame_light": "native_frame_light.png"
   },
   "sha256": {
-    "desktop": "1ae01a2e38f2dd2539e6d5b47b870848038641374a3242f2cbd8b1ea41379b53",
-    "panel": "b91a19d90f69dc9b13bacb7a38ef8cf4d786d45953beda4bee5febafb2e104bf",
-    "activities": "2731a7fd17f8f91fcf86dbbf5ef82e45f15213dd13cacb0c5d393e774e0154c1",
-    "apps": "19b0da15ab1b19ecb484a85d33bbad8638b6bcd7c6b5ada79df92047d330d342",
-    "search_terminal": "39b598599b6992b23061e0f2f370ab0e5c986170c79bb579e7358b7fd82b462d",
-    "quick_settings_dark": "d49e0a631d561abb90f9657b1210d9cf9737e58cfee19141b42043cbc087f801",
-    "quick_settings_light": "d77ce4c146116c0b93581135ab0892ae617a4c9f3c245734707173dc35e7ef58",
-    "appearance": "236d35db93dbd269fe2856e5e7faf54d5f98a5b7583bc1dc64408587383628c8",
-    "power_mode": "801e6c47259582f1269134ee1285dfd91e278856eadc8fa5cf59c35a6cefb6be",
-    "wifi": "3c2cf47d02a7e480ad25f2a7dfede7c6ba3ca4f6e8fd44c2714710696d2cea69",
-    "bluetooth": "785b1e4b609af3db63d26deb2d8f7b8478fd1406e581047866830e422167dc10",
-    "radio_pause": "9655cf93a4638d3b553ebc870911b95b02f3cf04328eec70481ee9d80eb91dd3",
-    "date_menu": "59412a0a6acd8cfa91ed45dc74752605f27c2d199b3ef80ec87a3e5c100c36db",
+    "desktop": "93b847fe6e183f828a7d3da3a7ee393a090b404858a7959ade3acd87388ff7db",
+    "panel": "016f751434c683984eee0b5dd41e323591e2d6541c44fc3d39a2262a573d6479",
+    "activities": "bc0a910e9cf79238974966c68b43d6a0a0c358dc64e4fa96929e74410826c1a7",
+    "apps": "12e829614ef30324b28ae20eec047850a2d2646c6304909553e9d7e37c06f154",
+    "search_terminal": "6664146f71719ad2dbde79bbf6e1dbc9ef753e20aa8a5d6ecf61c7a392dfd0a3",
+    "quick_settings_dark": "3411dd84bcdc6f72f7cd57f9d2c3105ec4e8e7fbc3cf0e620402f8b3f53f0d80",
+    "quick_settings_light": "6273be853ac276a3909a013e587fc991b30671cae9858afb91430e23b5f9ba3f",
+    "appearance": "40517368b046c82d01b6fd0fa1b46dae1067b3d2c7df4adb8d203bafa6076ff9",
+    "power_mode": "21df94b162ba0f59ca5f4c9bda8923f456893106afeb2bdb561497a3b31505fc",
+    "wifi": "454983ae25cfdf2eec33d29b1dedf7aa1ec161e20a26828ec9e1fd5f275ce4d3",
+    "bluetooth": "951bf84707fe8209b53ce87c17156369645591d1d5a2c4cdfe4a1726f172432d",
+    "radio_pause": "f9bdf823f77fbef38533c361a22fe14a77b3e145e454d75511c886b470719513",
+    "date_menu": "7e964d07d566f049f975e5fe9c65de9d964eada8928f7ab043f154cc28b6fca8",
     "native_frame": "c9e17e514ba7a66601d9d5caa430dd5a2b0ef51a861c3be2c0366f9adab9a4fe",
-    "native_frame_light": "3cd7cd9f37fa3fd8e1c1aeaf00809945f08e11a0b35eee0a785bb606dc89d9f8"
+    "native_frame_light": "88a71679e2e45ec4f04bfe7ddf5205ee1600c005dd18bf733805c2748bd96f53"
   }
 }
