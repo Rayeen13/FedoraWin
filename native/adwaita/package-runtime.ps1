@@ -46,9 +46,18 @@ function Convert-MsysDependencyPath {
     return $candidate
 }
 
-$dependencyOutput = @(& $ntldd -R $sourceExe 2>&1)
-if ($LASTEXITCODE -ne 0) {
-    throw "ntldd failed for Preferences with exit code $LASTEXITCODE. Output: $($dependencyOutput -join ' | ')"
+# Do not let unrelated runner toolchains (for example Java's UCRT shims)
+# influence dependency discovery. Keep the strict origin checks below.
+$originalPath = $env:Path
+try {
+    $env:Path = @($ucrtBin, (Join-Path $env:SystemRoot 'System32'), $env:SystemRoot) -join ';'
+    $dependencyOutput = @(& $ntldd -R $sourceExe 2>&1)
+    $dependencyExitCode = $LASTEXITCODE
+} finally {
+    $env:Path = $originalPath
+}
+if ($dependencyExitCode -ne 0) {
+    throw "ntldd failed for Preferences with exit code $dependencyExitCode. Output: $($dependencyOutput -join ' | ')"
 }
 
 $systemRoot = [IO.Path]::GetFullPath($env:SystemRoot).TrimEnd('\\')
@@ -75,10 +84,10 @@ foreach ($line in $dependencyOutput) {
         continue
     }
     $full = [IO.Path]::GetFullPath($resolved)
-    if ($full.StartsWith($systemRoot, [StringComparison]::OrdinalIgnoreCase)) {
+    if ($full.StartsWith(($systemRoot + '\'), [StringComparison]::OrdinalIgnoreCase)) {
         continue
     }
-    if (-not $full.StartsWith($ucrtRootFull, [StringComparison]::OrdinalIgnoreCase)) {
+    if (-not $full.StartsWith(($ucrtRootFull + '\'), [StringComparison]::OrdinalIgnoreCase)) {
         throw "Preferences depends on an unexpected non-system runtime outside UCRT64: $full"
     }
     if (-not (Test-Path -LiteralPath $full)) {
