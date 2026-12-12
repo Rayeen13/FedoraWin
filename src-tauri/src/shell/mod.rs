@@ -153,8 +153,7 @@ pub fn toggle_surface(app: &tauri::AppHandle, label: &str) -> Result<(), String>
 }
 
 pub fn toggle_activities(app: &tauri::AppHandle) -> Result<(), String> {
-    static NEXT_INVOCATION: std::sync::atomic::AtomicU64 =
-        std::sync::atomic::AtomicU64::new(1);
+    static NEXT_INVOCATION: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
     let started = std::time::Instant::now();
     let trace = std::env::var_os("FEDORAWIN_ACTIVITIES_TIMING").is_some();
     let invocation = trace.then(|| NEXT_INVOCATION.fetch_add(1, Ordering::Relaxed));
