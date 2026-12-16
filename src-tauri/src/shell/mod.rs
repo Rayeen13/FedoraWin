@@ -153,39 +153,64 @@ pub fn toggle_surface(app: &tauri::AppHandle, label: &str) -> Result<(), String>
 }
 
 pub fn toggle_activities(app: &tauri::AppHandle) -> Result<(), String> {
+    static NEXT_INVOCATION: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
     let started = std::time::Instant::now();
     let trace = std::env::var_os("FEDORAWIN_ACTIVITIES_TIMING").is_some();
-    let state = app.state::<std::sync::Arc<ShellState>>();
-    let window = crate::ensure_activities_window(app)?;
-    let surface_elapsed = started.elapsed();
-    let currently_visible = window.is_visible().map_err(|e| e.to_string())?;
+    let invocation = trace.then(|| NEXT_INVOCATION.fetch_add(1, Ordering::Relaxed));
+    let mut surface_elapsed = None;
+    let mut action = "unknown";
+    let mut stage = "ensure_surface";
+    let result = (|| -> Result<(), String> {
+        let state = app.state::<std::sync::Arc<ShellState>>();
+        let window = crate::ensure_activities_window(app)?;
+        surface_elapsed = Some(started.elapsed().as_micros());
+        stage = "query_visibility";
+        let currently_visible = window.is_visible().map_err(|e| e.to_string())?;
 
-    if currently_visible {
-        app.state::<crate::windows::thumbnails::ThumbnailManager>()
-            .clear();
-        window.close().map_err(|e| e.to_string())?;
-        state.set_activities_open(false);
-        return Ok(());
-    }
+        if currently_visible {
+            action = "close";
+            stage = "close";
+            app.state::<crate::windows::thumbnails::ThumbnailManager>()
+                .clear();
+            window.close().map_err(|e| e.to_string())?;
+            state.set_activities_open(false);
+            return Ok(());
+        }
 
-    hide_popovers(app);
-    window.show().map_err(|e| e.to_string())?;
-    if let Err(error) = window.set_focus() {
-        let _ = window.close();
-        state.set_activities_open(false);
-        return Err(error.to_string());
-    }
+        action = "open";
+        hide_popovers(app);
+        stage = "show";
+        window.show().map_err(|e| e.to_string())?;
+        stage = "focus";
+        if let Err(error) = window.set_focus() {
+            let _ = window.close();
+            state.set_activities_open(false);
+            return Err(error.to_string());
+        }
 
-    state.set_activities_open(true);
-    if trace {
-        let visible = window.is_visible();
-        let elapsed = started.elapsed();
+        state.set_activities_open(true);
+        if trace {
+            let visible = window.is_visible();
+            let elapsed = started.elapsed();
+            eprintln!(
+                "activities_timing surface_ready_us={} toggle_complete_us={} visible={:?}",
+                surface_elapsed.unwrap_or_default(),
+                elapsed.as_micros(),
+                visible
+            );
+        }
+        Ok(())
+    })();
+    if let Some(id) = invocation {
         eprintln!(
-            "activities_timing surface_ready_us={} toggle_complete_us={} visible={:?}",
-            surface_elapsed.as_micros(),
-            elapsed.as_micros(),
-            visible
+            "activities_invocation id={} action={} stage={} success={} surface_ready_us={:?} elapsed_us={}",
+            id,
+            action,
+            stage,
+            result.is_ok(),
+            surface_elapsed,
+            started.elapsed().as_micros()
         );
     }
-    Ok(())
+    result
 }
