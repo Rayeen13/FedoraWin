@@ -146,6 +146,29 @@ best-effort: blocked injection can also block key-up events. During **W11-08**,
 verify normal switching and error recovery on the actual interactive desktop;
 CI unit tests only validate the partial-batch cleanup plan, not OS delivery.
 
+## Activities latency evidence (W11-08 and W11-13)
+
+Use the same exact executable and display configuration for cold and warm
+measurements. Record Windows build, refresh rate, scaling, power mode and
+whether WebView2 was already running. Keep cold launches (fresh FedoraWin
+session) separate from repeated open/close cycles in one session.
+
+Record at least ten cold and thirty warm attempts, including failures and
+timeouts. For each attempt record the native invocation ID when available,
+input source, outcome, and observed input-to-first-visible-overview latency.
+Use an external high-frame-rate recording or another independently validated
+measurement method for visible latency; a native toggle completion or
+JavaScript callback is not proof that a frame reached the display. Report
+sample counts, median, p95 (nearest rank), maximum and failure count separately
+for cold and warm attempts. Do not silently discard failed attempts.
+
+Record process-tree working set during the same workload, including the
+guardians and WebView2 children. Repeat after closing Activities and check for
+persistent process or handle growth. Keep raw evidence with the tested SHA.
+These measurements establish a baseline, not a new release threshold or a
+PASS for either manual gate. Do not enable resident WebView2 pre-warming solely
+on the basis of native invocation completion timings.
+
 ## Release decision
 
 A reviewer may mark a gate PASS only with reproducible evidence from the
