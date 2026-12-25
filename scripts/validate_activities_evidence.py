@@ -83,9 +83,8 @@ def validate(record):
             errors.append(f"{key}: nonnegative integer byte counts required")
         elif nums[1] < max(nums[0], nums[2]):
             errors.append(f"{key}: peak must include idle and after_close")
-        if key == "process_tree_private_bytes" and all(type(n) is int for n in nums):
-            if nums[1] >= MEMORY_LIMIT_BYTES:
-                errors.append("process_tree_private_bytes: peak breaches conservative 300 MiB limit")
+        if all(type(n) is int for n in nums) and nums[1] >= MEMORY_LIMIT_BYTES:
+            errors.append(f"{key}: peak breaches conservative 300 MiB limit")
     gates = record.get("manual_gate_ids_verified")
     if not isinstance(gates, list) or any(
         not isinstance(g, str) or not re.fullmatch(r"W11-(0[1-9]|1[0-4])", g)
@@ -128,6 +127,20 @@ class EvidenceTests(unittest.TestCase):
         errors = validate(sample)
         self.assertTrue(any("breaches" in e for e in errors))
         self.assertTrue(any("finite" in e for e in errors))
+
+    def test_memory_budget_boundaries(self):
+        for key in ("process_tree_private_bytes", "process_tree_working_set_bytes"):
+            for peak in (MEMORY_LIMIT_BYTES - 1, MEMORY_LIMIT_BYTES, MEMORY_LIMIT_BYTES + 1):
+                with self.subTest(metric=key, peak=peak):
+                    sample = self.sample()
+                    sample[key]["peak"] = peak
+                    errors = validate(sample)
+                    if peak < MEMORY_LIMIT_BYTES:
+                        self.assertEqual(errors, [])
+                    else:
+                        self.assertEqual(errors, [
+                            f"{key}: peak breaches conservative 300 MiB limit"
+                        ])
 
     def test_all_failed_invocations_rejected(self):
         for invocation_type, total in (("cold", 20), ("warm", 100)):
