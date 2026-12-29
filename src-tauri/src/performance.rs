@@ -4,6 +4,7 @@ use std::mem::{size_of, zeroed};
 
 pub const TARGET_IDLE_MB: u64 = 100;
 pub const HARD_LIMIT_MB: u64 = 300;
+const MIB: u64 = 1024 * 1024;
 
 const TH32CS_SNAPPROCESS: u32 = 0x0000_0002;
 const PROCESS_VM_READ: u32 = 0x0010;
@@ -42,6 +43,7 @@ struct ProcessMemoryCounters {
 #[serde(rename_all = "camelCase")]
 pub struct MemorySnapshot {
     pub working_set_mb: u64,
+    pub working_set_bytes: u64,
     pub process_count: usize,
     pub target_idle_mb: u64,
     pub hard_limit_mb: u64,
@@ -147,30 +149,45 @@ fn sum_working_sets(samples: impl IntoIterator<Item = (u32, Option<u64>)>) -> Re
     })
 }
 
+// The rounded MiB value is for display only; the ceiling is strict in bytes.
+fn within_hard_limit(bytes: u64) -> bool {
+    bytes < HARD_LIMIT_MB * MIB
+}
+
 pub fn snapshot() -> Result<MemorySnapshot, String> {
     let root = unsafe { GetCurrentProcessId() };
     let tree = process_tree(root)?;
     let bytes = sum_working_sets(tree.iter().map(|&pid| (pid, working_set(pid))))?;
-    let working_set_mb = bytes.div_ceil(1024 * 1024);
+    let working_set_mb = bytes.div_ceil(MIB);
 
     Ok(MemorySnapshot {
         working_set_mb,
+        working_set_bytes: bytes,
         process_count: tree.len(),
         target_idle_mb: TARGET_IDLE_MB,
         hard_limit_mb: HARD_LIMIT_MB,
-        within_hard_limit: working_set_mb <= HARD_LIMIT_MB,
+        within_hard_limit: within_hard_limit(bytes),
     })
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{sum_working_sets, HARD_LIMIT_MB, TARGET_IDLE_MB};
+    use super::{sum_working_sets, within_hard_limit, HARD_LIMIT_MB, MIB, TARGET_IDLE_MB};
 
     #[test]
     fn incomplete_memory_snapshot_is_not_a_budget_pass() {
         assert_eq!(sum_working_sets([(1, Some(10)), (2, Some(20))]), Ok(30));
         assert!(sum_working_sets([(1, Some(10)), (2, None)]).is_err());
         assert!(sum_working_sets([(1, Some(u64::MAX)), (2, Some(1))]).is_err());
+    }
+
+    #[test]
+    fn hard_limit_uses_exact_bytes_not_rounded_display() {
+        let limit = HARD_LIMIT_MB * MIB;
+        assert_eq!((limit - 1).div_ceil(MIB), HARD_LIMIT_MB);
+        assert!(within_hard_limit(limit - 1));
+        assert!(!within_hard_limit(limit));
+        assert!(!within_hard_limit(limit + 1));
     }
 
     #[test]

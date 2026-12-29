@@ -56,7 +56,7 @@ not replace any of the fourteen interactive Windows 11 manual tests.
 | W11-10 | Hardware Quick Settings | Audio, Wi-Fi, Bluetooth and brightness are backed by real device state where supported; unsupported controls show unavailable rather than a fake success | NOT RUN |
 | W11-11 | DPI and displays | 100%/150%/200% scale, secondary monitor, display disconnect/reconnect and mixed DPI do not strand overlays or taskbar restoration | NOT RUN |
 | W11-12 | Theme and lifecycle | Dark/light/System switches, sleep/resume, lock/unlock and app relaunch preserve native Windows behavior and leave no stale styles | NOT RUN |
-| W11-13 | Memory and stress | Whole FedoraWin process tree stays under 300 MB sampled working-set ceiling, with no growing handle/process leak during extended interaction | NOT RUN |
+| W11-13 | Memory and stress | Whole FedoraWin process tree stays strictly below 300 MiB (314,572,800 bytes) sampled working-set ceiling, with no growing handle/process leak during extended interaction | NOT RUN |
 | W11-14 | Portable GTK/libadwaita | Fresh Windows test environment launches packaged FedoraWin-owned native preferences without assuming MSYS2 is installed | NOT RUN |
 
 ## Procedure and safety invariants
