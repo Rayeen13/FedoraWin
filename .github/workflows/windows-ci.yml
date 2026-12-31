@@ -43,6 +43,9 @@ jobs:
               throw "PowerShell syntax failed: $script"
             }
           }
+      - name: Memory budget boundary tests
+        shell: pwsh
+        run: ./tests/check-memory-budget.ps1 -SelfTest
       - name: UI syntax check
         run: node --check ui/app.js
       - name: Workspace ready syntax check

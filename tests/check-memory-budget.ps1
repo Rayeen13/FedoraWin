@@ -1,11 +1,34 @@
 param(
     [string]$Executable = 'src-tauri\target\release\fedorawin.exe',
     [int]$TargetIdleMb = 100,
-    [int]$HardLimitMb = 300
+    [int]$HardLimitMb = 300,
+    [switch]$SelfTest
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+# The existing rounded MiB numbers are for reporting, not the pass/fail decision.
+function Test-WorkingSetBudget {
+    param([int64]$Bytes, [int]$LimitMb)
+    return ($Bytes -lt ([int64]$LimitMb * 1MB))
+}
+
+# Runs without a FedoraWin executable or touching the Windows desktop.
+if ($SelfTest) {
+    [int64]$limit = 300 * 1MB
+    if (-not (Test-WorkingSetBudget -Bytes ($limit - 1) -LimitMb 300)) {
+        throw 'The byte immediately below the memory ceiling must pass.'
+    }
+    if (Test-WorkingSetBudget -Bytes $limit -LimitMb 300) {
+        throw 'An exact memory ceiling sample must fail.'
+    }
+    if (Test-WorkingSetBudget -Bytes ($limit + 1) -LimitMb 300) {
+        throw 'A sample above the memory ceiling must fail.'
+    }
+    Write-Host 'Memory budget boundary tests passed.'
+    return
+}
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $evidencePath = Join-Path $repoRoot 'memory-budget.json'
@@ -40,7 +63,7 @@ function Get-TreeWorkingSetMb {
             # A short-lived WebView2 utility process may disappear between snapshots.
         }
     }
-    [pscustomobject]@{ Megabytes = [Math]::Ceiling($bytes / 1MB); ProcessCount = $alive; ProcessIds = $ids }
+    [pscustomobject]@{ Bytes = $bytes; Megabytes = [Math]::Ceiling($bytes / 1MB); ProcessCount = $alive; ProcessIds = $ids }
 }
 
 # Explorer remains the Windows shell. FedoraWin may reserve desktop work area and
@@ -81,6 +104,8 @@ try {
     Write-Host ("Explorer preservation verified for PID(s): {0}" -f ($preservedExplorer -join ', '))
 
     $peak = ($samples | Measure-Object -Property Megabytes -Maximum).Maximum
+    [int64]$peakBytes = ($samples | Measure-Object -Property Bytes -Maximum).Maximum
+    $withinHardLimit = Test-WorkingSetBudget -Bytes $peakBytes -LimitMb $HardLimitMb
     # Use the median of the final three samples as the idle estimate. A WebView2
     # utility process can appear/disappear between snapshots, so the final sample
     # alone is too sensitive to one short-lived child-process transition.
@@ -95,17 +120,20 @@ try {
     Write-Host ("FedoraWin idle working set (median of final {0} samples): {1} MB" -f $idleSamples.Count, $idle)
     Write-Host "FedoraWin sampled peak: $peak MB"
     Write-Host "Target idle budget: ~$TargetIdleMb MB"
-    Write-Host "Hard memory ceiling: $HardLimitMb MB"
+    Write-Host "Hard memory ceiling: strictly below $HardLimitMb MiB (sampled peak: $peakBytes bytes)"
 
     [ordered]@{
         idle_working_set_mb = $idle
         idle_sample_count = $idleSamples.Count
         idle_samples_mb = $idleSamples
         sampled_peak_mb = $peak
+        sampled_peak_bytes = $peakBytes
+        sampled_working_set_bytes = @($samples | ForEach-Object { $_.Bytes })
         process_count_peak = $processCount
         target_idle_mb = $TargetIdleMb
         hard_limit_mb = $HardLimitMb
-        within_hard_limit = ($peak -le $HardLimitMb)
+        hard_limit_bytes = [int64]$HardLimitMb * 1MB
+        within_hard_limit = $withinHardLimit
         explorer_preserved = $true
         explorer_baseline_pids = $explorerBefore
         explorer_preserved_pids = $preservedExplorer
@@ -113,7 +141,7 @@ try {
         explorer_preserved_after_shutdown_pids = @()
     } | ConvertTo-Json | Set-Content -LiteralPath $evidencePath -Encoding UTF8
 
-    if ($peak -gt $HardLimitMb) { throw "FedoraWin exceeded the $HardLimitMb MB hard memory ceiling (sampled peak: $peak MB)." }
+    if (-not $withinHardLimit) { throw "FedoraWin reached or exceeded the $HardLimitMb MiB hard memory ceiling (sampled peak: $peakBytes bytes)." }
     if ($idle -gt ($TargetIdleMb + 50)) { Write-Warning "FedoraWin is above the ~$TargetIdleMb MB idle target ($idle MB). The build is under the hard ceiling but needs further trimming." }
     $runtimeChecksPassed = $true
 } finally {
